@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>excellent-ts</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #EEF1F3;
+  --ink: #0E1A24;
+  --muted: #56646F;
+  --rule: rgba(14, 26, 36, 0.16);
+  --patch: #E4572E;
+  --font: "IBM Plex Sans Arabic", "Segoe UI", system-ui, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.75;
+}
+h1, h2, h3 { margin: 0; line-height: 1.25; text-wrap: balance; font-weight: 700; letter-spacing: -0.01em; }
+p { margin: 0 0 1em; max-width: 62ch; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--patch); outline-offset: 3px; }
+.ltr { direction: ltr; text-align: left; }
+.wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
+.band { border-top: 1px solid var(--rule); padding: 72px 0; }
+.band-head { display: grid; grid-template-columns: 1fr 2fr; gap: 40px; margin-bottom: 40px; }
+.band-head h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); }
+.band-head .en { color: var(--muted); font-size: 0.95rem; margin-top: 6px; }
+.muted { color: var(--muted); }
+
+/* Header */
+.top {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+}
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; min-height: 68px; padding-block: 10px; }
+.wordmark { font-weight: 700; text-decoration: none; font-size: 1.05rem; }
+.wordmark span { color: var(--patch); }
+.nav { display: flex; gap: 22px; flex-wrap: wrap; }
+.nav a { text-decoration: none; font-size: 0.95rem; color: var(--muted); }
+.nav a:hover { color: var(--ink); }
+
+/* Hero */
+.hero { padding: 96px 0 88px; }
+.hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 56px; align-items: center; }
+.hero h1 { font-size: clamp(2.3rem, 5.2vw, 3.9rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
+.hero .lede { font-size: 1.15rem; color: var(--muted); margin-top: 22px; }
+.hero .en-line { font-size: 1rem; color: var(--muted); margin-top: 8px; }
+.cta-row { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 34px; }
+.btn { text-decoration: none; font-weight: 600; padding: 13px 24px; border-radius: 4px; font-size: 1rem; }
+.btn-solid { background: var(--ink); color: var(--paper); }
+.btn-solid:hover { background: #1d3142; }
+.btn-line { border: 1.5px solid var(--ink); color: var(--ink); }
+.btn-line:hover { background: var(--ink); color: var(--paper); }
+.diagram { width: 100%; height: auto; display: block; }
+.diagram .run { stroke: var(--patch); stroke-width: 3; fill: none; stroke-linecap: round; }
+.diagram .wire { stroke: var(--ink); stroke-width: 1.2; fill: none; opacity: 0.35; }
+.diagram .port { fill: var(--paper); stroke: var(--ink); stroke-width: 1.5; }
+.diagram .hub { fill: var(--ink); }
+.diagram text { font-family: var(--font); font-size: 11px; fill: var(--muted); }
+
+/* About */
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+.about-grid .lead { font-size: 1.3rem; line-height: 1.6; color: var(--ink); font-weight: 500; }
+.about-grid .lead.ltr { font-size: 1.05rem; color: var(--muted); font-weight: 400; margin-top: 16px; }
+.facts { margin: 0; border-top: 1px solid var(--rule); }
+.facts div { display: grid; grid-template-columns: 1fr; gap: 2px; padding: 16px 0; border-bottom: 1px solid var(--rule); }
+.facts dt { font-weight: 600; }
+.facts dd { margin: 0; color: var(--muted); font-size: 0.97rem; }
+
+/* Solutions table */
+.solutions { border-top: 1px solid var(--ink); }
+.sol-row {
+  display: grid; grid-template-columns: 1.1fr 1fr 1.4fr; gap: 28px;
+  padding: 26px 0; border-bottom: 1px solid var(--rule); align-items: baseline;
+}
+.sol-row h3 { font-size: 1.12rem; }
+.sol-row .ar { font-weight: 600; font-size: 1.02rem; }
+.sol-row p { margin: 0; color: var(--muted); font-size: 0.96rem; }
+
+/* Process: a real sequence */
+.steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(5, 1fr); border-top: 2px solid var(--ink); }
+.steps li { padding: 22px 18px 0 0; }
+.steps .n { font-family: var(--font); font-weight: 700; color: var(--patch); font-size: 0.95rem; }
+.steps h3 { font-size: 1.1rem; margin: 8px 0 6px; }
+.steps p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+
+/* Industries */
+.industries { columns: 2; column-gap: 48px; margin: 0; padding: 0; list-style: none; }
+.industries li { break-inside: avoid; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+.industries strong { display: block; font-weight: 600; }
+.industries span { color: var(--muted); font-size: 0.95rem; }
+
+/* Partners */
+.partners-text { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+.logo-strip { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.logo-slot {
+  border: 1px solid var(--rule); background: #fff; height: 96px;
+  display: grid; place-items: center; color: var(--muted); font-size: 0.88rem; text-align: center; padding: 8px;
+}
+.note { font-size: 0.88rem; color: var(--muted); margin-top: 14px; }
+
+/* Why */
+.why { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid var(--rule); }
+.why > div { padding: 26px 26px 26px 0; border-bottom: 1px solid var(--rule); }
+.why h3 { font-size: 1.05rem; margin-bottom: 6px; }
+.why p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+/* Projects */
+.projects-empty { border: 1px dashed var(--muted); padding: 36px; color: var(--muted); }
+.projects-empty p { margin: 0; max-width: none; }
+
+/* Contact */
+.contact { background: var(--ink); color: var(--paper); padding: 84px 0; }
+.contact-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 56px; align-items: start; }
+.contact h2 { font-size: clamp(1.8rem, 3.4vw, 2.5rem); }
+.contact p { color: #B9C7D1; }
+.contact dl { margin: 0; border-top: 1px solid rgba(238,241,243,0.2); }
+.contact dl div { padding: 16px 0; border-bottom: 1px solid rgba(238,241,243,0.2); }
+.contact dt { font-size: 0.85rem; color: #8FA3B2; }
+.contact dd { margin: 2px 0 0; font-weight: 500; }
+
+footer { padding: 26px 0; font-size: 0.9rem; color: var(--muted); border-top: 1px solid var(--rule); }
+footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+/* Responsive */
+@media (max-width: 960px) {
+  .hero-grid, .about-grid, .band-head, .contact-grid, .partners-text { grid-template-columns: 1fr; gap: 28px; }
+  .sol-row { grid-template-columns: 1fr; gap: 8px; }
+  .steps { grid-template-columns: 1fr; }
+  .steps li { padding: 18px 0; border-bottom: 1px solid var(--rule); }
+  .why { grid-template-columns: 1fr; }
+  .industries { columns: 1; }
+  .nav { display: none; }
+}
+@media (max-width: 520px) {
+  .band { padding: 52px 0; }
+  .hero { padding: 60px 0; }
+  .logo-strip { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="wordmark ltr" href="#home">excellent<span>-ts</span></a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#about">من نحن</a>
+      <a href="#solutions">الحلول</a>
+      <a href="#process">منهجنا</a>
+      <a href="#industries">القطاعات</a>
+      <a href="#partners">الشركاء</a>
+      <a href="#contact">تواصل معنا</a>
+    </nav>
+  </div>
+</header>
+
+<main id="home">
+
+<!-- Hero -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>ننفذ البنية التقنية التي تعمل عليها أعمالك</h1>
+      <p class="lede">من الكابلات والشبكات والخوادم إلى الأمن السيبراني والدعم الفني، نصمم ونوفر وننفذ ونشغّل أنظمة متكاملة تعمل بثقة كل يوم.</p>
+      <p class="en-line ltr">Technology. Integration. Excellence. We design, supply, implement and support the infrastructure your business runs on.</p>
+      <div class="cta-row">
+        <a class="btn btn-solid" href="#contact">ابدأ مشروعك · Start a project</a>
+        <a class="btn btn-line" href="#solutions">الحلول · Solutions</a>
+      </div>
+    </div>
+    <div aria-hidden="true">
+      <svg class="diagram" viewBox="0 0 420 340" xmlns="http://www.w3.org/2000/svg">
+        <rect x="290" y="40" width="100" height="260" fill="none" stroke="#0E1A24" stroke-width="1.5"/>
+        <g class="wire">
+          <line x1="290" y1="78" x2="390" y2="78"/><line x1="290" y1="116" x2="390" y2="116"/>
+          <line x1="290" y1="154" x2="390" y2="154"/><line x1="290" y1="192" x2="390" y2="192"/>
+          <line x1="290" y1="230" x2="390" y2="230"/><line x1="290" y1="268" x2="390" y2="268"/>
+        </g>
+        <g class="port">
+          <rect class="port" x="300" y="70" width="14" height="10" rx="1"/>
+          <rect class="port" x="300" y="108" width="14" height="10" rx="1"/>
+          <rect class="port" x="300" y="146" width="14" height="10" rx="1"/>
+          <rect class="port" x="300" y="184" width="14" height="10" rx="1"/>
+          <rect class="port" x="300" y="222" width="14" height="10" rx="1"/>
+          <rect class="port" x="300" y="260" width="14" height="10" rx="1"/>
+        </g>
+        <path class="run" d="M300 75 C 240 75, 230 150, 170 170"/>
+        <path class="run" d="M300 113 C 250 113, 235 160, 170 170"/>
+        <path class="run" d="M300 151 C 260 151, 240 170, 170 170"/>
+        <path class="run" d="M300 189 C 260 189, 240 180, 170 170"/>
+        <path class="run" d="M300 227 C 250 227, 230 200, 170 170"/>
+        <path class="run" d="M300 265 C 240 265, 225 210, 170 170"/>
+        <circle class="hub" cx="170" cy="170" r="22"/>
+        <circle cx="170" cy="170" r="34" fill="none" stroke="#0E1A24" stroke-width="1" opacity="0.35"/>
+        <g class="wire">
+          <line x1="30" y1="60" x2="128" y2="150"/><line x1="30" y1="170" x2="148" y2="170"/><line x1="30" y1="280" x2="128" y2="190"/>
+        </g>
+        <rect x="18" y="54" width="18" height="12" class="port"/>
+        <rect x="18" y="164" width="18" height="12" class="port"/>
+        <rect x="18" y="274" width="18" height="12" class="port"/>
+        <text x="30" y="318" text-anchor="middle">Core</text>
+        <text x="362" y="322" text-anchor="middle">Rack</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- About -->
+<section class="band" id="about">
+  <div class="wrap about-grid">
+    <div>
+      <p class="lead">excellent-ts شركة رائدة في تكنولوجيا المعلومات وتكامل الأنظمة، تقدم حلولاً تقنية شاملة وبنية تحتية متقدمة وخدمات مبتكرة لمؤسسات الأعمال.</p>
+      <p class="lead ltr">excellent-ts is a leading Information Technology and System Integration company, delivering comprehensive technology solutions, advanced IT infrastructure, and innovative business technology services.</p>
+      <p style="margin-top:24px">نتخصص في تصميم وتوريد وتنفيذ ودعم حلول تقنية متكاملة تساعد الأعمال على العمل بكفاءة وأمان وموثوقية أعلى.</p>
+      <p class="ltr muted">We specialize in designing, supplying, implementing, and supporting integrated IT solutions that empower businesses to operate more efficiently, securely, and reliably.</p>
+      <p style="font-weight:600;margin-top:20px">نحن لا نكتفي بتوريد التكنولوجيا، بل نبني حلولاً تدفع الأعمال إلى الأمام.</p>
+      <p class="ltr" style="font-weight:600">We don't just deliver technology. We build solutions that move businesses forward.</p>
+    </div>
+    <dl class="facts">
+      <div><dt class="ltr">Global technology access</dt><dd class="ltr">Access to world-leading technology products and solutions.</dd></div>
+      <div><dt class="ltr">End-to-end integration</dt><dd class="ltr">From consultation and design to implementation and support.</dd></div>
+      <div><dt class="ltr">Multi-industry experience</dt><dd class="ltr">Serving clients across diverse industries and business sectors.</dd></div>
+      <div><dt class="ltr">Professional expertise</dt><dd class="ltr">Skilled technical teams with practical industry knowledge.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- Solutions -->
+<section class="band" id="solutions">
+  <div class="wrap">
+    <div class="band-head">
+      <div>
+        <h2>خدماتنا وحلولنا</h2>
+        <p class="en ltr">Our core solutions</p>
+      </div>
+      <p class="muted" style="margin:0">ست خدمات متكاملة تغطي الحاجة التقنية للمؤسسة كاملة، من مركز البيانات حتى المستخدم النهائي.</p>
+    </div>
+    <div class="solutions">
+      <div class="sol-row">
+        <h3 class="ltr">IT Infrastructure &amp; Data Centers</h3>
+        <span class="ar">البنية التحتية ومراكز البيانات</span>
+        <p class="ltr">Servers, storage systems, virtualization, backup, and data center technologies.</p>
+      </div>
+      <div class="sol-row">
+        <h3 class="ltr">Networking &amp; Connectivity</h3>
+        <span class="ar">الشبكات والاتصالات</span>
+        <p class="ltr">Enterprise networking, switching, routing, wireless infrastructure, structured cabling, and fiber optic solutions.</p>
+      </div>
+      <div class="sol-row">
+        <h3 class="ltr">Cybersecurity Solutions</h3>
+        <span class="ar">الأمن السيبراني</span>
+        <p class="ltr">Advanced network security, firewalls, endpoint protection, access control, threat prevention, and security management.</p>
+      </div>
+      <div class="sol-row">
+        <h3 class="ltr">Computers &amp; Enterprise Hardware</h3>
+        <span class="ar">أجهزة الحاسب والمعدات المؤسسية</span>
+        <p class="ltr">Business computers, laptops, workstations, printers, peripherals, and enterprise hardware procurement.</p>
+      </div>
+      <div class="sol-row">
+        <h3 class="ltr">Audio Visual &amp; Unified Communications</h3>
+        <span class="ar">الأنظمة السمعية والبصرية والاتصالات الموحدة</span>
+        <p class="ltr">Professional audio-visual systems, video conferencing, IP telephony, collaboration, and communication solutions.</p>
+      </div>
+      <div class="sol-row">
+        <h3 class="ltr">IT Services &amp; Technical Support</h3>
+        <span class="ar">خدمات تقنية المعلومات والدعم الفني</span>
+        <p class="ltr">IT consulting, system installation, maintenance, managed IT services, technical support, and infrastructure optimization.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Process -->
+<section class="band" id="process">
+  <div class="wrap">
+    <div class="band-head">
+      <div>
+        <h2>كيف ننفذ المشروع</h2>
+        <p class="en ltr">How we deliver a project</p>
+      </div>
+      <p class="muted" style="margin:0">خمس مراحل واضحة، يعرف فيها العميل من يتابع المشروع وما الذي تم إنجازه في كل مرحلة.</p>
+    </div>
+    <ol class="steps">
+      <li><span class="n ltr">01</span><h3>الاستشارة · Consult</h3><p class="ltr">We assess your current environment and goals.</p></li>
+      <li><span class="n ltr">02</span><h3>التصميم · Design</h3><p class="ltr">We design the architecture around your needs.</p></li>
+      <li><span class="n ltr">03</span><h3>التوريد · Supply</h3><p class="ltr">We source genuine products from our partners.</p></li>
+      <li><span class="n ltr">04</span><h3>التنفيذ · Implement</h3><p class="ltr">Our teams install, configure and test the system.</p></li>
+      <li><span class="n ltr">05</span><h3>الدعم · Support</h3><p class="ltr">We maintain and optimise the system over time.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- Industries -->
+<section class="band" id="industries">
+  <div class="wrap">
+    <div class="band-head">
+      <div>
+        <h2>القطاعات التي نخدمها</h2>
+        <p class="en ltr">Industries we serve</p>
+      </div>
+      <p class="muted" style="margin:0">حلول مصممة لتناسب احتياجات كل قطاع، بمتطلباته الخاصة في الأمان والاستمرارية والأداء.</p>
+    </div>
+    <ul class="industries">
+      <li><strong class="ltr">Education &amp; International Schools</strong><span>التعليم والمدارس الدولية</span></li>
+      <li><strong class="ltr">Healthcare &amp; Hospitals</strong><span>الرعاية الصحية والمستشفيات</span></li>
+      <li><strong class="ltr">Government &amp; Public Sector</strong><span>المؤسسات الحكومية</span></li>
+      <li><strong class="ltr">Banking &amp; Financial Institutions</strong><span>البنوك والمؤسسات المالية</span></li>
+      <li><strong class="ltr">Corporate &amp; Enterprises</strong><span>الشركات والمؤسسات الكبرى</span></li>
+      <li><strong class="ltr">Hospitality &amp; Hotels</strong><span>الفنادق والضيافة</span></li>
+      <li><strong class="ltr">Industrial &amp; Manufacturing</strong><span>الصناعة والتصنيع</span></li>
+      <li><strong class="ltr">Retail &amp; Commercial Businesses</strong><span>التجارة والقطاع التجاري</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- Partners -->
+<section class="band" id="partners">
+  <div class="wrap partners-text">
+    <div>
+      <h2 style="font-size:clamp(1.7rem,3vw,2.3rem)">شراكات عالمية</h2>
+      <p class="en ltr muted" style="margin-top:6px">Global technology partnerships</p>
+      <p style="margin-top:24px">نعمل مع كبرى الشركات العالمية ومصنعي التكنولوجيا لتوفير حلول ومنتجات أصلية ومعتمدة.</p>
+      <p class="ltr muted">We work with leading global companies and technology manufacturers to deliver genuine, certified products and solutions.</p>
+    </div>
+    <div>
+      <div class="logo-strip">
+        <div class="logo-slot">شعار الشريك الأول<br><span class="ltr">Partner logo 1</span></div>
+        <div class="logo-slot">شعار الشريك الثاني<br><span class="ltr">Partner logo 2</span></div>
+        <div class="logo-slot">شعار الشريك الثالث<br><span class="ltr">Partner logo 3</span></div>
+        <div class="logo-slot">شعار الشريك الرابع<br><span class="ltr">Partner logo 4</span></div>
+      </div>
+      <p class="note">استبدل المربعات بشعارات الشركات التي تمتلك excellent-ts صفة الوكيل أو الشريك المعتمد لها فقط.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Why -->
+<section class="band" id="why">
+  <div class="wrap">
+    <div class="band-head">
+      <div>
+        <h2>لماذا excellent-ts؟</h2>
+        <p class="en ltr">Why excellent-ts</p>
+      </div>
+    </div>
+    <div class="why">
+      <div><h3 class="ltr">Reliable partnerships</h3><p class="ltr">Long-term relationships built on trust and performance.</p></div>
+      <div><h3 class="ltr">Tailored solutions</h3><p class="ltr">Designed around each client's business needs.</p></div>
+      <div><h3 class="ltr">Global technology access</h3><p class="ltr">World-leading products through our partner network.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Projects -->
+<section class="band" id="projects">
+  <div class="wrap">
+    <div class="band-head">
+      <div>
+        <h2>المشروعات السابقة</h2>
+        <p class="en ltr">Selected projects</p>
+      </div>
+    </div>
+    <div class="projects-empty">
+      <p>أضف هنا مشروعات مختارة بعد موافقة العملاء على ذكر أسمائهم.</p>
+      <p class="ltr">Add selected projects here once clients approve being named.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="contact" id="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <h2>تواصل معنا</h2>
+      <p style="margin-top:16px">أخبرنا بتحدياتك التقنية، وسيتواصل معك فريقنا لدراسة الحل الأنسب.</p>
+      <p class="ltr">Tell us about your technology challenges and our team will get back to you.</p>
+    </div>
+    <dl>
+      <div><dt class="ltr">Phone · الهاتف</dt><dd class="ltr">[+20 xx xxxx xxxx]</dd></div>
+      <div><dt class="ltr">Email · البريد الإلكتروني</dt><dd class="ltr">[info@excellent-ts.com]</dd></div>
+      <div><dt class="ltr">Address · العنوان</dt><dd>[العنوان · Address]</dd></div>
+      <div><dt class="ltr">Working hours · ساعات العمل</dt><dd class="ltr">[Sun – Thu, 9:00 – 17:00]</dd></div>
+    </dl>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="ltr">© 2026 excellent-ts</span>
+    <span>جميع الحقوق محفوظة</span>
+  </div>
+</footer>
+
+</body>
+</html>
