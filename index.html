@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-lang="ar">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -16,6 +16,10 @@
   --font: "IBM Plex Sans Arabic", "Segoe UI", system-ui, sans-serif;
   color-scheme: light;
 }
+/* Language switch: only the active language is shown */
+html[data-lang="ar"] .t-en,
+html[data-lang="en"] .t-ar { display: none !important; }
+
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body {
@@ -30,7 +34,6 @@ h1, h2, h3 { margin: 0; line-height: 1.25; text-wrap: balance; font-weight: 700;
 p { margin: 0 0 1em; max-width: 62ch; }
 a { color: inherit; }
 :focus-visible { outline: 3px solid var(--patch); outline-offset: 3px; }
-.ltr { direction: ltr; text-align: left; }
 .wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
 .band { border-top: 1px solid var(--rule); padding: 72px 0; }
 .band-head { display: grid; grid-template-columns: 1fr 2fr; gap: 40px; margin-bottom: 40px; }
@@ -45,11 +48,19 @@ a { color: inherit; }
   border-bottom: 1px solid var(--rule);
 }
 .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; min-height: 68px; padding-block: 10px; }
-.wordmark { font-weight: 700; text-decoration: none; font-size: 1.05rem; }
+.wordmark { font-weight: 700; text-decoration: none; font-size: 1.05rem; direction: ltr; }
 .wordmark span { color: var(--patch); }
+.header-right { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
 .nav { display: flex; gap: 22px; flex-wrap: wrap; }
 .nav a { text-decoration: none; font-size: 0.95rem; color: var(--muted); }
 .nav a:hover { color: var(--ink); }
+.lang-btn {
+  font: inherit; font-size: 0.92rem; font-weight: 600;
+  background: transparent; color: var(--ink);
+  border: 1.5px solid var(--ink); border-radius: 4px;
+  padding: 6px 14px; cursor: pointer;
+}
+.lang-btn:hover { background: var(--ink); color: var(--paper); }
 
 /* Hero */
 .hero { padding: 96px 0 88px; }
@@ -73,7 +84,6 @@ a { color: inherit; }
 /* About */
 .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
 .about-grid .lead { font-size: 1.3rem; line-height: 1.6; color: var(--ink); font-weight: 500; }
-.about-grid .lead.ltr { font-size: 1.05rem; color: var(--muted); font-weight: 400; margin-top: 16px; }
 .facts { margin: 0; border-top: 1px solid var(--rule); }
 .facts div { display: grid; grid-template-columns: 1fr; gap: 2px; padding: 16px 0; border-bottom: 1px solid var(--rule); }
 .facts dt { font-weight: 600; }
@@ -82,17 +92,16 @@ a { color: inherit; }
 /* Solutions table */
 .solutions { border-top: 1px solid var(--ink); }
 .sol-row {
-  display: grid; grid-template-columns: 1.1fr 1fr 1.4fr; gap: 28px;
+  display: grid; grid-template-columns: 1.1fr 1.4fr; gap: 28px;
   padding: 26px 0; border-bottom: 1px solid var(--rule); align-items: baseline;
 }
 .sol-row h3 { font-size: 1.12rem; }
-.sol-row .ar { font-weight: 600; font-size: 1.02rem; }
 .sol-row p { margin: 0; color: var(--muted); font-size: 0.96rem; }
 
 /* Process: a real sequence */
 .steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(5, 1fr); border-top: 2px solid var(--ink); }
 .steps li { padding: 22px 18px 0 0; }
-.steps .n { font-family: var(--font); font-weight: 700; color: var(--patch); font-size: 0.95rem; }
+.steps .n { font-weight: 700; color: var(--patch); font-size: 0.95rem; }
 .steps h3 { font-size: 1.1rem; margin: 8px 0 6px; }
 .steps p { margin: 0; color: var(--muted); font-size: 0.92rem; }
 
@@ -100,7 +109,6 @@ a { color: inherit; }
 .industries { columns: 2; column-gap: 48px; margin: 0; padding: 0; list-style: none; }
 .industries li { break-inside: avoid; padding: 14px 0; border-bottom: 1px solid var(--rule); }
 .industries strong { display: block; font-weight: 600; }
-.industries span { color: var(--muted); font-size: 0.95rem; }
 
 /* Partners */
 .partners-text { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
@@ -129,7 +137,7 @@ a { color: inherit; }
 .contact dl { margin: 0; border-top: 1px solid rgba(238,241,243,0.2); }
 .contact dl div { padding: 16px 0; border-bottom: 1px solid rgba(238,241,243,0.2); }
 .contact dt { font-size: 0.85rem; color: #8FA3B2; }
-.contact dd { margin: 2px 0 0; font-weight: 500; }
+.contact dd { margin: 2px 0 0; font-weight: 500; direction: ltr; text-align: start; }
 
 footer { padding: 26px 0; font-size: 0.9rem; color: var(--muted); border-top: 1px solid var(--rule); }
 footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
@@ -158,15 +166,18 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
 
 <header class="top">
   <div class="wrap">
-    <a class="wordmark ltr" href="#home">excellent<span>-ts</span></a>
-    <nav class="nav" aria-label="Main navigation">
-      <a href="#about">من نحن</a>
-      <a href="#solutions">الحلول</a>
-      <a href="#process">منهجنا</a>
-      <a href="#industries">القطاعات</a>
-      <a href="#partners">الشركاء</a>
-      <a href="#contact">تواصل معنا</a>
-    </nav>
+    <a class="wordmark" href="#home">excellent<span>-ts</span></a>
+    <div class="header-right">
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#about"><span class="t-ar">من نحن</span><span class="t-en">About</span></a>
+        <a href="#solutions"><span class="t-ar">الحلول</span><span class="t-en">Solutions</span></a>
+        <a href="#process"><span class="t-ar">منهجنا</span><span class="t-en">Our process</span></a>
+        <a href="#industries"><span class="t-ar">القطاعات</span><span class="t-en">Industries</span></a>
+        <a href="#partners"><span class="t-ar">الشركاء</span><span class="t-en">Partners</span></a>
+        <a href="#contact"><span class="t-ar">تواصل معنا</span><span class="t-en">Contact</span></a>
+      </nav>
+      <button type="button" class="lang-btn" id="lang-toggle" aria-label="Switch language">English</button>
+    </div>
   </div>
 </header>
 
@@ -176,12 +187,13 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <h1>ننفذ البنية التقنية التي تعمل عليها أعمالك</h1>
-      <p class="lede">من الكابلات والشبكات والخوادم إلى الأمن السيبراني والدعم الفني، نصمم ونوفر وننفذ ونشغّل أنظمة متكاملة تعمل بثقة كل يوم.</p>
-      <p class="en-line ltr">Technology. Integration. Excellence. We design, supply, implement and support the infrastructure your business runs on.</p>
+      <h1><span class="t-ar">ننفذ البنية التقنية التي تعمل عليها أعمالك</span><span class="t-en">We build the technology infrastructure your business runs on</span></h1>
+      <p class="lede t-ar">من الكابلات والشبكات والخوادم إلى الأمن السيبراني والدعم الفني، نصمم ونوفر وننفذ ونشغّل أنظمة متكاملة تعمل بثقة كل يوم.</p>
+      <p class="lede t-en">From cabling, networks and servers to cybersecurity and technical support, we design, supply, implement and run integrated systems that work reliably every day.</p>
+      <p class="en-line">Technology. Integration. Excellence.</p>
       <div class="cta-row">
-        <a class="btn btn-solid" href="#contact">ابدأ مشروعك · Start a project</a>
-        <a class="btn btn-line" href="#solutions">الحلول · Solutions</a>
+        <a class="btn btn-solid" href="#contact"><span class="t-ar">ابدأ مشروعك</span><span class="t-en">Start a project</span></a>
+        <a class="btn btn-line" href="#solutions"><span class="t-ar">الحلول</span><span class="t-en">Solutions</span></a>
       </div>
     </div>
     <div aria-hidden="true">
@@ -225,18 +237,18 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
 <section class="band" id="about">
   <div class="wrap about-grid">
     <div>
-      <p class="lead">excellent-ts شركة رائدة في تكنولوجيا المعلومات وتكامل الأنظمة، تقدم حلولاً تقنية شاملة وبنية تحتية متقدمة وخدمات مبتكرة لمؤسسات الأعمال.</p>
-      <p class="lead ltr">excellent-ts is a leading Information Technology and System Integration company, delivering comprehensive technology solutions, advanced IT infrastructure, and innovative business technology services.</p>
-      <p style="margin-top:24px">نتخصص في تصميم وتوريد وتنفيذ ودعم حلول تقنية متكاملة تساعد الأعمال على العمل بكفاءة وأمان وموثوقية أعلى.</p>
-      <p class="ltr muted">We specialize in designing, supplying, implementing, and supporting integrated IT solutions that empower businesses to operate more efficiently, securely, and reliably.</p>
-      <p style="font-weight:600;margin-top:20px">نحن لا نكتفي بتوريد التكنولوجيا، بل نبني حلولاً تدفع الأعمال إلى الأمام.</p>
-      <p class="ltr" style="font-weight:600">We don't just deliver technology. We build solutions that move businesses forward.</p>
+      <p class="lead t-ar">excellent-ts شركة رائدة في تكنولوجيا المعلومات وتكامل الأنظمة، تقدم حلولاً تقنية شاملة وبنية تحتية متقدمة وخدمات مبتكرة لمؤسسات الأعمال.</p>
+      <p class="lead t-en">excellent-ts is a leading Information Technology and System Integration company, delivering comprehensive technology solutions, advanced IT infrastructure, and innovative business technology services.</p>
+      <p class="t-ar" style="margin-top:24px">نتخصص في تصميم وتوريد وتنفيذ ودعم حلول تقنية متكاملة تساعد الأعمال على العمل بكفاءة وأمان وموثوقية أعلى.</p>
+      <p class="t-en" style="margin-top:24px">We specialize in designing, supplying, implementing, and supporting integrated IT solutions that empower businesses to operate more efficiently, securely, and reliably.</p>
+      <p class="t-ar" style="font-weight:600;margin-top:20px">نحن لا نكتفي بتوريد التكنولوجيا، بل نبني حلولاً تدفع الأعمال إلى الأمام.</p>
+      <p class="t-en" style="font-weight:600;margin-top:20px">We don't just deliver technology. We build solutions that move businesses forward.</p>
     </div>
     <dl class="facts">
-      <div><dt class="ltr">Global technology access</dt><dd class="ltr">Access to world-leading technology products and solutions.</dd></div>
-      <div><dt class="ltr">End-to-end integration</dt><dd class="ltr">From consultation and design to implementation and support.</dd></div>
-      <div><dt class="ltr">Multi-industry experience</dt><dd class="ltr">Serving clients across diverse industries and business sectors.</dd></div>
-      <div><dt class="ltr">Professional expertise</dt><dd class="ltr">Skilled technical teams with practical industry knowledge.</dd></div>
+      <div><dt><span class="t-ar">الوصول إلى التكنولوجيا العالمية</span><span class="t-en">Global technology access</span></dt><dd><span class="t-ar">الوصول إلى أحدث المنتجات والحلول التكنولوجية العالمية.</span><span class="t-en">Access to world-leading technology products and solutions.</span></dd></div>
+      <div><dt><span class="t-ar">تكامل من البداية للنهاية</span><span class="t-en">End-to-end integration</span></dt><dd><span class="t-ar">من الاستشارة والتصميم حتى التنفيذ والدعم.</span><span class="t-en">From consultation and design to implementation and support.</span></dd></div>
+      <div><dt><span class="t-ar">خبرة متعددة القطاعات</span><span class="t-en">Multi-industry experience</span></dt><dd><span class="t-ar">خدمة عملاء من قطاعات وأنشطة أعمال متنوعة.</span><span class="t-en">Serving clients across diverse industries and business sectors.</span></dd></div>
+      <div><dt><span class="t-ar">خبرة مهنية</span><span class="t-en">Professional expertise</span></dt><dd><span class="t-ar">فرق تقنية ماهرة ذات خبرة عملية في القطاعات.</span><span class="t-en">Skilled technical teams with practical industry knowledge.</span></dd></div>
     </dl>
   </div>
 </section>
@@ -246,41 +258,34 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
   <div class="wrap">
     <div class="band-head">
       <div>
-        <h2>خدماتنا وحلولنا</h2>
-        <p class="en ltr">Our core solutions</p>
+        <h2><span class="t-ar">خدماتنا وحلولنا</span><span class="t-en">Our core solutions</span></h2>
       </div>
-      <p class="muted" style="margin:0">ست خدمات متكاملة تغطي الحاجة التقنية للمؤسسة كاملة، من مركز البيانات حتى المستخدم النهائي.</p>
+      <p class="muted" style="margin:0"><span class="t-ar">ست خدمات متكاملة تغطي الحاجة التقنية للمؤسسة كاملة، من مركز البيانات حتى المستخدم النهائي.</span><span class="t-en">Six integrated services covering the whole technology need of an organisation, from the data centre to the end user.</span></p>
     </div>
     <div class="solutions">
       <div class="sol-row">
-        <h3 class="ltr">IT Infrastructure &amp; Data Centers</h3>
-        <span class="ar">البنية التحتية ومراكز البيانات</span>
-        <p class="ltr">Servers, storage systems, virtualization, backup, and data center technologies.</p>
+        <h3><span class="t-ar">البنية التحتية ومراكز البيانات</span><span class="t-en">IT Infrastructure &amp; Data Centers</span></h3>
+        <p><span class="t-ar">خوادم وأنظمة تخزين وتقنيات الافتراض والنسخ الاحتياطي ومراكز البيانات.</span><span class="t-en">Servers, storage systems, virtualization, backup, and data center technologies.</span></p>
       </div>
       <div class="sol-row">
-        <h3 class="ltr">Networking &amp; Connectivity</h3>
-        <span class="ar">الشبكات والاتصالات</span>
-        <p class="ltr">Enterprise networking, switching, routing, wireless infrastructure, structured cabling, and fiber optic solutions.</p>
+        <h3><span class="t-ar">الشبكات والاتصالات</span><span class="t-en">Networking &amp; Connectivity</span></h3>
+        <p><span class="t-ar">الشبكات المؤسسية والتحويل والتوجيه والشبكات اللاسلكية والكابلات المهيكلة والألياف الضوئية.</span><span class="t-en">Enterprise networking, switching, routing, wireless infrastructure, structured cabling, and fiber optic solutions.</span></p>
       </div>
       <div class="sol-row">
-        <h3 class="ltr">Cybersecurity Solutions</h3>
-        <span class="ar">الأمن السيبراني</span>
-        <p class="ltr">Advanced network security, firewalls, endpoint protection, access control, threat prevention, and security management.</p>
+        <h3><span class="t-ar">الأمن السيبراني</span><span class="t-en">Cybersecurity Solutions</span></h3>
+        <p><span class="t-ar">جدران الحماية وحماية الأجهزة الطرفية والتحكم في الوصول ومنع التهديدات وإدارة الأمن.</span><span class="t-en">Advanced network security, firewalls, endpoint protection, access control, threat prevention, and security management.</span></p>
       </div>
       <div class="sol-row">
-        <h3 class="ltr">Computers &amp; Enterprise Hardware</h3>
-        <span class="ar">أجهزة الحاسب والمعدات المؤسسية</span>
-        <p class="ltr">Business computers, laptops, workstations, printers, peripherals, and enterprise hardware procurement.</p>
+        <h3><span class="t-ar">أجهزة الحاسب والمعدات المؤسسية</span><span class="t-en">Computers &amp; Enterprise Hardware</span></h3>
+        <p><span class="t-ar">حواسيب المكاتب وأجهزة المحمول ومحطات العمل والطابعات والملحقات، مع توريد المعدات المؤسسية.</span><span class="t-en">Business computers, laptops, workstations, printers, peripherals, and enterprise hardware procurement.</span></p>
       </div>
       <div class="sol-row">
-        <h3 class="ltr">Audio Visual &amp; Unified Communications</h3>
-        <span class="ar">الأنظمة السمعية والبصرية والاتصالات الموحدة</span>
-        <p class="ltr">Professional audio-visual systems, video conferencing, IP telephony, collaboration, and communication solutions.</p>
+        <h3><span class="t-ar">الأنظمة السمعية والبصرية والاتصالات الموحدة</span><span class="t-en">Audio Visual &amp; Unified Communications</span></h3>
+        <p><span class="t-ar">أنظمة سمعية وبصرية احترافية ومؤتمرات الفيديو والهاتف عبر الإنترنت وأدوات التعاون.</span><span class="t-en">Professional audio-visual systems, video conferencing, IP telephony, collaboration, and communication solutions.</span></p>
       </div>
       <div class="sol-row">
-        <h3 class="ltr">IT Services &amp; Technical Support</h3>
-        <span class="ar">خدمات تقنية المعلومات والدعم الفني</span>
-        <p class="ltr">IT consulting, system installation, maintenance, managed IT services, technical support, and infrastructure optimization.</p>
+        <h3><span class="t-ar">خدمات تقنية المعلومات والدعم الفني</span><span class="t-en">IT Services &amp; Technical Support</span></h3>
+        <p><span class="t-ar">الاستشارات التقنية والتركيب والصيانة وخدمات الإدارة المتكاملة والدعم الفني وتحسين البنية التحتية.</span><span class="t-en">IT consulting, system installation, maintenance, managed IT services, technical support, and infrastructure optimization.</span></p>
       </div>
     </div>
   </div>
@@ -291,17 +296,16 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
   <div class="wrap">
     <div class="band-head">
       <div>
-        <h2>كيف ننفذ المشروع</h2>
-        <p class="en ltr">How we deliver a project</p>
+        <h2><span class="t-ar">كيف ننفذ المشروع</span><span class="t-en">How we deliver a project</span></h2>
       </div>
-      <p class="muted" style="margin:0">خمس مراحل واضحة، يعرف فيها العميل من يتابع المشروع وما الذي تم إنجازه في كل مرحلة.</p>
+      <p class="muted" style="margin:0"><span class="t-ar">خمس مراحل واضحة، يعرف فيها العميل من يتابع المشروع وما الذي تم إنجازه في كل مرحلة.</span><span class="t-en">Five clear stages, so the client always knows who is leading and what has been completed.</span></p>
     </div>
     <ol class="steps">
-      <li><span class="n ltr">01</span><h3>الاستشارة · Consult</h3><p class="ltr">We assess your current environment and goals.</p></li>
-      <li><span class="n ltr">02</span><h3>التصميم · Design</h3><p class="ltr">We design the architecture around your needs.</p></li>
-      <li><span class="n ltr">03</span><h3>التوريد · Supply</h3><p class="ltr">We source genuine products from our partners.</p></li>
-      <li><span class="n ltr">04</span><h3>التنفيذ · Implement</h3><p class="ltr">Our teams install, configure and test the system.</p></li>
-      <li><span class="n ltr">05</span><h3>الدعم · Support</h3><p class="ltr">We maintain and optimise the system over time.</p></li>
+      <li><span class="n">01</span><h3><span class="t-ar">الاستشارة</span><span class="t-en">Consult</span></h3><p><span class="t-ar">نقيّم بيئتك التقنية الحالية وأهدافك.</span><span class="t-en">We assess your current environment and goals.</span></p></li>
+      <li><span class="n">02</span><h3><span class="t-ar">التصميم</span><span class="t-en">Design</span></h3><p><span class="t-ar">نصمم البنية التقنية حول احتياجاتك.</span><span class="t-en">We design the architecture around your needs.</span></p></li>
+      <li><span class="n">03</span><h3><span class="t-ar">التوريد</span><span class="t-en">Supply</span></h3><p><span class="t-ar">نوفر منتجات أصلية من شركائنا.</span><span class="t-en">We source genuine products from our partners.</span></p></li>
+      <li><span class="n">04</span><h3><span class="t-ar">التنفيذ</span><span class="t-en">Implement</span></h3><p><span class="t-ar">يقوم فريقنا بالتركيب والإعداد والاختبار.</span><span class="t-en">Our teams install, configure and test the system.</span></p></li>
+      <li><span class="n">05</span><h3><span class="t-ar">الدعم</span><span class="t-en">Support</span></h3><p><span class="t-ar">نصون النظام ونحسّنه باستمرار.</span><span class="t-en">We maintain and optimise the system over time.</span></p></li>
     </ol>
   </div>
 </section>
@@ -311,20 +315,19 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
   <div class="wrap">
     <div class="band-head">
       <div>
-        <h2>القطاعات التي نخدمها</h2>
-        <p class="en ltr">Industries we serve</p>
+        <h2><span class="t-ar">القطاعات التي نخدمها</span><span class="t-en">Industries we serve</span></h2>
       </div>
-      <p class="muted" style="margin:0">حلول مصممة لتناسب احتياجات كل قطاع، بمتطلباته الخاصة في الأمان والاستمرارية والأداء.</p>
+      <p class="muted" style="margin:0"><span class="t-ar">حلول مصممة لتناسب احتياجات كل قطاع، بمتطلباته الخاصة في الأمان والاستمرارية والأداء.</span><span class="t-en">Solutions designed for each sector's needs in security, continuity and performance.</span></p>
     </div>
     <ul class="industries">
-      <li><strong class="ltr">Education &amp; International Schools</strong><span>التعليم والمدارس الدولية</span></li>
-      <li><strong class="ltr">Healthcare &amp; Hospitals</strong><span>الرعاية الصحية والمستشفيات</span></li>
-      <li><strong class="ltr">Government &amp; Public Sector</strong><span>المؤسسات الحكومية</span></li>
-      <li><strong class="ltr">Banking &amp; Financial Institutions</strong><span>البنوك والمؤسسات المالية</span></li>
-      <li><strong class="ltr">Corporate &amp; Enterprises</strong><span>الشركات والمؤسسات الكبرى</span></li>
-      <li><strong class="ltr">Hospitality &amp; Hotels</strong><span>الفنادق والضيافة</span></li>
-      <li><strong class="ltr">Industrial &amp; Manufacturing</strong><span>الصناعة والتصنيع</span></li>
-      <li><strong class="ltr">Retail &amp; Commercial Businesses</strong><span>التجارة والقطاع التجاري</span></li>
+      <li><strong><span class="t-ar">التعليم والمدارس الدولية</span><span class="t-en">Education &amp; International Schools</span></strong></li>
+      <li><strong><span class="t-ar">الرعاية الصحية والمستشفيات</span><span class="t-en">Healthcare &amp; Hospitals</span></strong></li>
+      <li><strong><span class="t-ar">المؤسسات الحكومية</span><span class="t-en">Government &amp; Public Sector</span></strong></li>
+      <li><strong><span class="t-ar">البنوك والمؤسسات المالية</span><span class="t-en">Banking &amp; Financial Institutions</span></strong></li>
+      <li><strong><span class="t-ar">الشركات والمؤسسات الكبرى</span><span class="t-en">Corporate &amp; Enterprises</span></strong></li>
+      <li><strong><span class="t-ar">الفنادق والضيافة</span><span class="t-en">Hospitality &amp; Hotels</span></strong></li>
+      <li><strong><span class="t-ar">الصناعة والتصنيع</span><span class="t-en">Industrial &amp; Manufacturing</span></strong></li>
+      <li><strong><span class="t-ar">التجارة والقطاع التجاري</span><span class="t-en">Retail &amp; Commercial Businesses</span></strong></li>
     </ul>
   </div>
 </section>
@@ -333,19 +336,18 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
 <section class="band" id="partners">
   <div class="wrap partners-text">
     <div>
-      <h2 style="font-size:clamp(1.7rem,3vw,2.3rem)">شراكات عالمية</h2>
-      <p class="en ltr muted" style="margin-top:6px">Global technology partnerships</p>
-      <p style="margin-top:24px">نعمل مع كبرى الشركات العالمية ومصنعي التكنولوجيا لتوفير حلول ومنتجات أصلية ومعتمدة.</p>
-      <p class="ltr muted">We work with leading global companies and technology manufacturers to deliver genuine, certified products and solutions.</p>
+      <h2 style="font-size:clamp(1.7rem,3vw,2.3rem)"><span class="t-ar">شراكات عالمية</span><span class="t-en">Global technology partnerships</span></h2>
+      <p class="t-ar" style="margin-top:24px">نعمل مع كبرى الشركات العالمية ومصنعي التكنولوجيا لتوفير حلول ومنتجات أصلية ومعتمدة.</p>
+      <p class="t-en" style="margin-top:24px">We work with leading global companies and technology manufacturers to deliver genuine, certified products and solutions.</p>
     </div>
     <div>
       <div class="logo-strip">
-        <div class="logo-slot">شعار الشريك الأول<br><span class="ltr">Partner logo 1</span></div>
-        <div class="logo-slot">شعار الشريك الثاني<br><span class="ltr">Partner logo 2</span></div>
-        <div class="logo-slot">شعار الشريك الثالث<br><span class="ltr">Partner logo 3</span></div>
-        <div class="logo-slot">شعار الشريك الرابع<br><span class="ltr">Partner logo 4</span></div>
+        <div class="logo-slot"><span class="t-ar">شعار الشريك الأول</span><span class="t-en">Partner logo 1</span></div>
+        <div class="logo-slot"><span class="t-ar">شعار الشريك الثاني</span><span class="t-en">Partner logo 2</span></div>
+        <div class="logo-slot"><span class="t-ar">شعار الشريك الثالث</span><span class="t-en">Partner logo 3</span></div>
+        <div class="logo-slot"><span class="t-ar">شعار الشريك الرابع</span><span class="t-en">Partner logo 4</span></div>
       </div>
-      <p class="note">استبدل المربعات بشعارات الشركات التي تمتلك excellent-ts صفة الوكيل أو الشريك المعتمد لها فقط.</p>
+      <p class="note"><span class="t-ar">استبدل المربعات بشعارات الشركات التي تمتلك excellent-ts صفة الوكيل أو الشريك المعتمد لها فقط.</span><span class="t-en">Replace these placeholders with logos of the companies for which excellent-ts holds an authorised agent or partner status only.</span></p>
     </div>
   </div>
 </section>
@@ -355,14 +357,13 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
   <div class="wrap">
     <div class="band-head">
       <div>
-        <h2>لماذا excellent-ts؟</h2>
-        <p class="en ltr">Why excellent-ts</p>
+        <h2><span class="t-ar">لماذا excellent-ts؟</span><span class="t-en">Why excellent-ts</span></h2>
       </div>
     </div>
     <div class="why">
-      <div><h3 class="ltr">Reliable partnerships</h3><p class="ltr">Long-term relationships built on trust and performance.</p></div>
-      <div><h3 class="ltr">Tailored solutions</h3><p class="ltr">Designed around each client's business needs.</p></div>
-      <div><h3 class="ltr">Global technology access</h3><p class="ltr">World-leading products through our partner network.</p></div>
+      <div><h3><span class="t-ar">شراكات موثوقة</span><span class="t-en">Reliable partnerships</span></h3><p><span class="t-ar">علاقات طويلة الأمد مبنية على الثقة والأداء.</span><span class="t-en">Long-term relationships built on trust and performance.</span></p></div>
+      <div><h3><span class="t-ar">حلول مصممة لك</span><span class="t-en">Tailored solutions</span></h3><p><span class="t-ar">حلول مصممة حول احتياجات أعمال كل عميل.</span><span class="t-en">Designed around each client's business needs.</span></p></div>
+      <div><h3><span class="t-ar">وصول إلى التكنولوجيا العالمية</span><span class="t-en">Global technology access</span></h3><p><span class="t-ar">منتجات عالمية رائدة عبر شبكة شركائنا.</span><span class="t-en">World-leading products through our partner network.</span></p></div>
     </div>
   </div>
 </section>
@@ -372,13 +373,12 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
   <div class="wrap">
     <div class="band-head">
       <div>
-        <h2>المشروعات السابقة</h2>
-        <p class="en ltr">Selected projects</p>
+        <h2><span class="t-ar">المشروعات السابقة</span><span class="t-en">Selected projects</span></h2>
       </div>
     </div>
     <div class="projects-empty">
-      <p>أضف هنا مشروعات مختارة بعد موافقة العملاء على ذكر أسمائهم.</p>
-      <p class="ltr">Add selected projects here once clients approve being named.</p>
+      <p class="t-ar">أضف هنا مشروعات مختارة بعد موافقة العملاء على ذكر أسمائهم.</p>
+      <p class="t-en">Add selected projects here once clients approve being named.</p>
     </div>
   </div>
 </section>
@@ -387,15 +387,15 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
 <section class="contact" id="contact">
   <div class="wrap contact-grid">
     <div>
-      <h2>تواصل معنا</h2>
-      <p style="margin-top:16px">أخبرنا بتحدياتك التقنية، وسيتواصل معك فريقنا لدراسة الحل الأنسب.</p>
-      <p class="ltr">Tell us about your technology challenges and our team will get back to you.</p>
+      <h2><span class="t-ar">تواصل معنا</span><span class="t-en">Contact us</span></h2>
+      <p class="t-ar" style="margin-top:16px">أخبرنا بتحدياتك التقنية، وسيتواصل معك فريقنا لدراسة الحل الأنسب.</p>
+      <p class="t-en" style="margin-top:16px">Tell us about your technology challenges and our team will get back to you.</p>
     </div>
     <dl>
-      <div><dt class="ltr">Phone · الهاتف</dt><dd class="ltr">[+20 xx xxxx xxxx]</dd></div>
-      <div><dt class="ltr">Email · البريد الإلكتروني</dt><dd class="ltr">[info@excellent-ts.com]</dd></div>
-      <div><dt class="ltr">Address · العنوان</dt><dd>[العنوان · Address]</dd></div>
-      <div><dt class="ltr">Working hours · ساعات العمل</dt><dd class="ltr">[Sun – Thu, 9:00 – 17:00]</dd></div>
+      <div><dt><span class="t-ar">الهاتف</span><span class="t-en">Phone</span></dt><dd>01555107710</dd></div>
+      <div><dt><span class="t-ar">البريد الإلكتروني</span><span class="t-en">Email</span></dt><dd>[info@excellent-ts.com]</dd></div>
+      <div><dt><span class="t-ar">العنوان</span><span class="t-en">Address</span></dt><dd><span class="t-ar">[العنوان]</span><span class="t-en">[Address]</span></dd></div>
+      <div><dt><span class="t-ar">ساعات العمل</span><span class="t-en">Working hours</span></dt><dd><span class="t-ar">الأحد – الخميس، 9:00 – 17:00</span><span class="t-en">Sun – Thu, 9:00 – 17:00</span></dd></div>
     </dl>
   </div>
 </section>
@@ -404,10 +404,30 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
 
 <footer>
   <div class="wrap">
-    <span class="ltr">© 2026 excellent-ts</span>
-    <span>جميع الحقوق محفوظة</span>
+    <span>© 2026 excellent-ts</span>
+    <span><span class="t-ar">جميع الحقوق محفوظة</span><span class="t-en">All rights reserved</span></span>
   </div>
 </footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var btn = document.getElementById('lang-toggle');
+  function setLang(lang) {
+    root.setAttribute('data-lang', lang);
+    root.setAttribute('lang', lang);
+    root.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+    btn.textContent = lang === 'ar' ? 'English' : 'العربية';
+    try { localStorage.setItem('excellent-ts-lang', lang); } catch (e) {}
+  }
+  var saved = null;
+  try { saved = localStorage.getItem('excellent-ts-lang'); } catch (e) {}
+  setLang(saved === 'en' ? 'en' : 'ar');
+  btn.addEventListener('click', function () {
+    setLang(root.getAttribute('data-lang') === 'ar' ? 'en' : 'ar');
+  });
+})();
+</script>
 
 </body>
 </html>
